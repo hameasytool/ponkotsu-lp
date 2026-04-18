@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポンコツの森 | はむ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffdf8;--peach:#ffe8d6;--apricot:#ffb347;--coral:#ff7f5c;
+  --honey:#f9a825;--sage:#b5c9a0;--sky:#c8e6f5;--lavender:#e8d5f0;
+  --text-main:#3d2c1e;--text-mid:#7a5c44;--text-soft:#b09880;
+  --shadow:rgba(180,100,40,.12);--r20:20px;--r32:32px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--text-main);font-family:'Zen Maru Gothic',sans-serif;overflow-x:hidden;line-height:1.8}
+.hero{position:relative;width:100%;overflow:hidden}
+.hero img{width:100%;max-height:88vh;object-fit:cover;object-position:center;display:block}
+.hero-curve{position:absolute;bottom:-2px;left:0;right:0;height:80px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%)}
+.intro{max-width:700px;margin:0 auto;padding:60px 24px 48px;text-align:center}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--apricot),var(--coral));color:#fff;font-size:12px;font-weight:700;letter-spacing:4px;padding:8px 24px;border-radius:999px;margin-bottom:28px;box-shadow:0 4px 20px rgba(255,115,70,.25);animation:popIn .6s cubic-bezier(.34,1.56,.64,1) both}
+.intro h1{font-family:'Shippori Mincho',serif;font-size:clamp(26px,5.5vw,40px);line-height:1.6;margin-bottom:28px;animation:riseUp .7s ease .2s both}
+.intro h1 em{font-style:normal;background:linear-gradient(135deg,var(--apricot),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.intro-body{font-size:clamp(15px,3.5vw,17px);color:var(--text-mid);line-height:2.3;animation:riseUp .7s ease .4s both}
+.intro-body p{margin-bottom:14px}
+.accent{color:var(--coral);font-weight:700}
+.wave{width:100%;overflow:hidden;line-height:0;margin:8px 0}
+.wave svg{display:block;width:100%}
+.sec-head{text-align:center;padding:56px 24px 8px;max-width:800px;margin:0 auto}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:3px;padding:6px 20px;border-radius:999px;margin-bottom:12px}
+.pill-ai{background:var(--lavender);color:#7c4daa}
+.pill-etsy{background:var(--peach);color:#e05e2a}
+.pill-hoiku{background:#fff3cd;color:#c47a00}
+.pill-other{background:var(--sky);color:#2a6fa8}
+.sec-head h2{font-family:'Shippori Mincho',serif;font-size:clamp(20px,4vw,28px);line-height:1.6;margin-bottom:12px}
+.sec-lead{font-size:clamp(14px,3vw,16px);color:var(--text-mid);line-height:2.2;max-width:580px;margin:0 auto}
+.sec-lead strong{color:var(--coral);font-weight:700}
+.article-row{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:32px auto;border-radius:var(--r32);overflow:hidden;box-shadow:0 6px 36px var(--shadow);background:#fff;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s}
+.article-row:hover{transform:translateY(-5px);box-shadow:0 16px 52px rgba(180,100,40,.2)}
+.article-row.reverse{direction:rtl}
+.article-row.reverse>*{direction:ltr}
+@media(max-width:640px){.article-row,.article-row.reverse{grid-template-columns:1fr;direction:ltr}}
+.row-img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+.row-body{padding:32px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.row-cat{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:999px;width:fit-content}
+.cat-ai{background:var(--lavender);color:#7c4daa}
+.cat-etsy{background:var(--peach);color:#e05e2a}
+.cat-hoiku{background:#fff3cd;color:#c47a00}
+.cat-other{background:var(--sky);color:#2a6fa8}
+.row-title{font-family:'Shippori Mincho',serif;font-size:clamp(17px,2.5vw,21px);font-weight:700;line-height:1.6;color:var(--text-main)}
+.row-desc{font-size:14px;color:var(--text-mid);line-height:1.9}
+.row-cta{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--apricot),var(--coral));color:#fff;font-size:13px;font-weight:700;padding:11px 26px;border-radius:999px;width:fit-content;box-shadow:0 4px 16px rgba(255,115,70,.28);transition:all .3s}
+.article-row:hover .row-cta{transform:translateX(4px);box-shadow:0 7px 22px rgba(255,115,70,.38)}
+.bg-warm{background:linear-gradient(180deg,#fff8f2,#fff3ea)}
+.bg-sage{background:linear-gradient(180deg,#f4f9f0,#ecf5e6)}
+.band{padding:8px 0 48px}
+.profile{background:linear-gradient(135deg,#fff5ee,#fff0fa);padding:64px 24px;text-align:center;position:relative;overflow:hidden}
+.profile::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,180,100,.15),transparent 70%);border-radius:50%}
+.profile-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--apricot),var(--coral));display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 20px;box-shadow:0 8px 30px rgba(255,115,70,.25)}
+.profile h3{font-family:'Shippori Mincho',serif;font-size:28px;font-weight:700;margin-bottom:6px}
+.profile-sub{font-size:13px;color:var(--text-soft);letter-spacing:3px;margin-bottom:20px}
+.profile-bio{font-size:15px;color:var(--text-mid);line-height:2.1;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ptag{background:#fff;border:1.5px solid var(--peach);color:var(--coral);font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.service-wrap{padding:80px 24px 100px;position:relative;overflow:hidden}
+.service-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#fff8f2,#fef4ff 50%,#f4f9ff)}
+.service-box{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--r32);overflow:hidden;box-shadow:0 12px 60px rgba(180,100,40,.1);position:relative}
+.service-img-wrap{position:relative;height:300px;overflow:hidden}
+.service-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.service-img-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--apricot),var(--coral),var(--honey));z-index:2}
+.service-img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,#fff,transparent)}
+.service-body{padding:8px 40px 52px;text-align:center;position:relative;z-index:1}
+.service-eyebrow{font-size:11px;letter-spacing:5px;color:var(--coral);margin-bottom:14px;margin-top:16px}
+.service-h{font-family:'Shippori Mincho',serif;font-size:clamp(20px,4vw,28px);line-height:1.7;margin-bottom:18px}
+.service-h em{font-style:normal;color:var(--coral)}
+.service-txt{font-size:15px;color:var(--text-mid);line-height:2.1;margin-bottom:24px}
+.service-txt strong{color:var(--coral);font-weight:700}
+.limit{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff3e0,#ffe0d0);border:2px solid var(--peach);color:var(--coral);font-size:14px;font-weight:700;padding:12px 32px;border-radius:999px;margin-bottom:32px}
+.btn-main{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--apricot),var(--coral));color:#fff;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15px;padding:18px 48px;border-radius:999px;text-decoration:none;box-shadow:0 8px 32px rgba(255,115,70,.35);transition:all .3s}
+.btn-main:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 40px rgba(255,115,70,.45)}
+.btn-sub{display:inline-flex;align-items:center;gap:6px;color:var(--text-soft);font-size:13px;text-decoration:none;margin-top:14px;transition:color .2s}
+.btn-sub:hover{color:var(--coral)}
+footer{background:#fff8f2;padding:40px 24px 48px;text-align:center;border-top:2px solid var(--peach)}
+footer p{font-size:13px;color:var(--text-soft);letter-spacing:1px;line-height:2}
+footer a{color:var(--coral);text-decoration:none;font-weight:700}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes riseUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@media(max-width:640px){.service-body{padding:8px 24px 40px}.row-body{padding:24px 20px}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="top.png" alt="目が、合いましたね？">
+  <div class="hero-curve"></div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="badge">🌿 PONKOTSU NO MORI</div>
+  <h1>ようこそ、<em>ポンコツの森</em>へ。</h1>
+  <div class="intro-body">
+    <p>私はポンコツ森、代表の<strong>『はむ』</strong>です。</p>
+    <p>え？こんなすごいページを作れるなんて<br><span class="accent">天才なんじゃないかって思ってませんか？</span></p>
+    <p>正解です。天才とバカは紙一重なのです。</p>
+    <p>私は２０２６年、AIに出会って人生が大きく変わろうとしています。<br><span class="accent">ポンコツが輝ける時代、到来です！</span></p>
+  </div>
+</section>
+
+<div class="wave"><svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#fff8f2"/></svg></div>
+
+<!-- ── CLAUDE CODE ── -->
+<div class="bg-warm band">
+  <div class="sec-head reveal">
+    <div class="tag-pill pill-ai">🤖 No.01 いちばん読んでほしい</div>
+    <h2>２０２６年、もう家から出たくないあなたへ</h2>
+    <p class="sec-lead">元保育士の普通の主婦が、天才AIと出会って３週間で人生が動き出した。「ClaudeCodeって何？」という方、私もそうでした。クロード？クラウド？読み方も分かりませんでした（笑）でも<strong>産業革命レベルだと聞いて飛び込みました。</strong>そしたらあっという間にポンコツフリーランス爆誕です。在宅で稼ぐ覚悟が決まったなら、まずここから読んでください。</p>
+  </div>
+
+  <!-- 1 → n1cf61ef98093 -->
+  <a class="article-row reveal" href="https://note.com/unique_rhino1957/n/n1cf61ef98093" target="_blank" rel="noopener">
+    <img class="row-img" src="1.png" alt="5ヶ月前は保育士でした">
+    <div class="row-body">
+      <span class="row-cat cat-ai">✨ PICK UP</span>
+      <p class="row-title">５ヶ月前は保育士でした<br>今、AIで月10万円＋</p>
+      <p class="row-desc">Claudeって何？から始まった普通の主婦のリアルすぎる変化の全記録。完全保存版。スマホを持ったまま「私にもできるかも」と思えるはずです。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+
+  <!-- 5 → n7299274a060d -->
+  <a class="article-row reverse reveal" href="https://note.com/unique_rhino1957/n/n7299274a060d" target="_blank" rel="noopener">
+    <img class="row-img" src="5.png" alt="ClaudeCode×Etsy">
+    <div class="row-body">
+      <span class="row-cat cat-ai">CLAUDE CODE × ETSY</span>
+      <p class="row-title">ClaudeCode × Etsy は、もしかしたら革命かもしれない…</p>
+      <p class="row-desc">パソコンの中に妖精が棲みついたような、あの感動体験。Etsy×AIの無限の可能性に震えた日の記録。読んだらきっとやってみたくなります。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+
+  <!-- 3 → n83ac21ecabb9 -->
+  <a class="article-row reveal" href="https://note.com/unique_rhino1957/n/n83ac21ecabb9" target="_blank" rel="noopener">
+    <img class="row-img" src="3.png" alt="ニッチ探索ツール">
+    <div class="row-body">
+      <span class="row-cat cat-ai">🏝️ 穴場発見ツール</span>
+      <p class="row-title">ブルーオーシャンのEtsyで、さらにブルーオーシャンな場所を見つけたら——そこはもうモルディブ！（？）</p>
+      <p class="row-desc">競合ゼロの穴場ジャンルを発見する専用ツール、作りました。普通の主婦がAIと会話だけでWebアプリを完成させた裏話も全公開。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+</div>
+
+<!-- ── ETSY 初心者 ── -->
+<div class="band" style="background:var(--cream)">
+  <div class="sec-head reveal">
+    <div class="tag-pill pill-etsy">🛍️ No.02 Etsy副業 ― 初心者向け</div>
+    <h2>「Etsyって面白そう」<br>そう思ったら、もう始め時です</h2>
+    <p class="sec-lead">スマホ一台・スキルゼロ・英語苦手・主婦でも始められるんです。<br><strong>最初の一歩の踏み出し方、全部書きました。</strong></p>
+  </div>
+
+  <!-- 2 → n14f4a7402c10 -->
+  <a class="article-row reverse reveal" href="https://note.com/unique_rhino1957/n/n14f4a7402c10" target="_blank" rel="noopener">
+    <img class="row-img" src="2.png" alt="Etsy初心者">
+    <div class="row-body">
+      <span class="row-cat cat-etsy">🛍️ 初心者はここから</span>
+      <p class="row-title">何事も最初が辛いんだよねぇ<br>2026年版 完全保存版</p>
+      <p class="row-desc">出品の設定から売れる商品の作り方まで。挫折しやすい最初の壁を一緒に乗り越えましょう。購入特典でモックアップ10枚もついてきます🎁</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+</div>
+
+<!-- ── ETSY 中級者 ── -->
+<div class="bg-warm band">
+  <div class="sec-head reveal">
+    <div class="tag-pill pill-etsy">🔥 Etsy中級者向け</div>
+    <h2>すでにEtsyをやっているのに<br>なんかパッとしない…</h2>
+    <p class="sec-lead">出品してるのに売れない。検索にも出てこない。<br><strong>その「もったいない」には、ちゃんと理由があります。</strong></p>
+  </div>
+
+  <!-- 4 → naff5c05d328c -->
+  <a class="article-row reveal" href="https://note.com/unique_rhino1957/n/naff5c05d328c" target="_blank" rel="noopener">
+    <img class="row-img" src="4.png" alt="Etsy売れない理由">
+    <div class="row-body">
+      <span class="row-cat cat-etsy">ETSY 売上改善</span>
+      <p class="row-title">Etsy 売れない理由知ってる？魔法みたいに変わる方法、あります</p>
+      <p class="row-desc">売れない原因は意外なところにあります。タイトル・タグ・サムネイル、どれを直すだけで激変するか。読んだその日から改善できる具体策をお伝えします。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+</div>
+
+<!-- ── 保育士 ── -->
+<div class="bg-sage band">
+  <div class="sec-head reveal">
+    <div class="tag-pill pill-hoiku">🌱 No.03 保育士さん・ママへ</div>
+    <h2>週３・午前中だけで時給1,500円。<br>条件がいい保育士パート、知ってましたか？</h2>
+    <p class="sec-lead">育休中・子育て中のママにこそ知ってほしい働き方があります。やる気になったら——<strong>２回落ちて、３回目でようやく合格した私が全部教えます。</strong></p>
+  </div>
+
+  <!-- 6 → n37768ec92d57 -->
+  <a class="article-row reverse reveal" href="https://note.com/unique_rhino1957/n/n37768ec92d57" target="_blank" rel="noopener">
+    <img class="row-img" src="6.png" alt="保育士パート">
+    <div class="row-body">
+      <span class="row-cat cat-hoiku">🌸 まずはパートから</span>
+      <p class="row-title">週３・午前中だけ 時給1,500円<br>育休中ママが知らない保育士パートの話</p>
+      <p class="row-desc">扶養内OK・子どもが熱でも融通が効く・保育士経験が活かせる。こんな働き方があるって、なんで誰も教えてくれなかったんだろう。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+
+  <!-- 7 → n30b408ea957c -->
+  <a class="article-row reveal" href="https://note.com/unique_rhino1957/n/n30b408ea957c" target="_blank" rel="noopener">
+    <img class="row-img" src="7.png" alt="保育士独学">
+    <div class="row-body">
+      <span class="row-cat cat-hoiku">📖 独学で挑戦！</span>
+      <p class="row-title">３回受験、それでも独学で保育士とれた話 完全保存版</p>
+      <p class="row-desc">２回落ちてやっと気づいた「本当の勉強法」。テスト１桁だった私でも受かった、節約・独学・育児との両立を叶えた全記録を公開します。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+</div>
+
+<!-- ── 不動産 ── -->
+<div class="band" style="background:var(--cream)">
+  <div class="sec-head reveal">
+    <div class="tag-pill pill-other">🏠 はむの人生って、、</div>
+    <h2>２７歳で投資用マンションを建てた話</h2>
+    <p class="sec-lead">「はむって何者？」と思ったあなた、ちょっと気になりませんか。<strong>波乱万丈すぎるはむの人生、のぞいてみてください。</strong></p>
+  </div>
+
+  <!-- 8 → n7fcf7cc40eb7 -->
+  <a class="article-row reverse reveal" href="https://note.com/unique_rhino1957/n/n7fcf7cc40eb7" target="_blank" rel="noopener">
+    <img class="row-img" src="8.png" alt="1億円で人生変わった">
+    <div class="row-body">
+      <span class="row-cat cat-other">不動産・資産運用</span>
+      <p class="row-title">月11万円の実家が1億円で人生変わった<br>高級住宅街に住むまでの話</p>
+      <p class="row-desc">２７歳で投資用マンションを建て、月11万円の実家が1億円に。「はむの人生、波乱万丈すぎる…」と少しでも思ったあなた、ぜひ読んでいってください。</p>
+      <span class="row-cta">記事を読む →</span>
+    </div>
+  </a>
+</div>
+
+<!-- PROFILE -->
+<section class="profile reveal">
+  <div class="profile-inner">
+    <div class="avatar">🐹</div>
+    <h3>はむ</h3>
+    <p class="profile-sub">ポンコツの森 代表</p>
+    <p class="profile-bio">北海道在住の専業主婦。元保育士。<br>2026年、AIと出会って人生が変わりつつあります。<br>EtsyデジタルショップとAI活用を軸に、<br>ポンコツでも輝ける方法を発信中です。</p>
+    <div class="tags">
+      <span class="ptag">🤖 Claude Code</span><span class="ptag">🛍️ Etsy副業</span>
+      <span class="ptag">🌱 保育士</span><span class="ptag">🏠 不動産</span><span class="ptag">🌸 北海道主婦</span>
+    </div>
+  </div>
+</section>
+
+<!-- LP SERVICE（経営者向け） -->
+<div class="service-wrap">
+  <div class="service-box reveal">
+    <div class="service-img-wrap">
+      <img src="down.png" alt="はむ、本日も絶賛稼働中">
+    </div>
+    <div class="service-body">
+      <p class="service-eyebrow">LP PRODUCTION</p>
+      <h2 class="service-h">「<em>私も、こんなページ欲しい</em>」<br>と思いましたか？</h2>
+      <p class="service-txt">
+        ご安心ください。このポンコツが作りました。<br>
+        （↑現在も絶賛キーボードを叩いております）<br><br>
+        ショップオーナー・経営者の方へ。<br>
+        <strong>SNSからの集客を強化したい方</strong>に向けて、<br>
+        LP制作を承っております。<br><br>
+        「難しそう…」「どこに頼めばいいか…」という不安、<br>
+        まずはお気軽にDMでご相談ください。<br>
+        ポンコツ、全力でお応えします！
+      </p>
+      <div class="limit">🌸 現在 月３名様 限定受付中</div><br>
+      <a class="btn-main" href="https://www.threads.com/@humstar1993?igshid=NTc4MTIwNjQ2YQ%3D%3D" target="_blank" rel="noopener">Threadsでお問い合わせ・ご依頼 →</a><br>
+      <a class="btn-sub" href="https://note.com/unique_rhino1957" target="_blank" rel="noopener">📝 noteで詳しいプロフィールを見る</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><a href="https://note.com/unique_rhino1957" target="_blank">note / はむ</a>　｜　<a href="https://www.threads.com/@humstar1993?igshid=NTc4MTIwNjQ2YQ%3D%3D" target="_blank">Threads / @humstar1993</a></p>
+  <p style="margin-top:8px">© 2026 ポンコツの森 ｜ Hokkaido, Japan 🌸</p>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
